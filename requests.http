@@ -1,0 +1,36 @@
+@baseUrl = http://localhost:8080
+
+### 1. Create short URL (auto-generated Base62)
+POST {{baseUrl}}/api/urls
+Content-Type: application/json
+
+{
+  "originalUrl": "https://spring.io/projects/spring-boot"
+}
+
+### 2. Create short URL with custom alias and expiry
+POST {{baseUrl}}/api/urls
+Content-Type: application/json
+
+{
+  "originalUrl": "https://github.com/spring-projects/spring-boot",
+  "customAlias": "springboot25",
+  "expiresAt": "2027-01-01T00:00:00Z"
+}
+
+### 3. Redirect (HTTP 302)
+GET {{baseUrl}}/springboot25
+User-Agent: IntelliJ-HTTP-Client/1.0
+Referer: https://news.ycombinator.com
+
+### 4. Get analytics stats (last 7 days)
+GET {{baseUrl}}/api/urls/springboot25/stats?days=7
+
+### 5. List all short URLs (paginated)
+GET {{baseUrl}}/api/urls?page=0&size=20&sort=createdAt,desc
+
+### 6. Delete short URL
+DELETE {{baseUrl}}/api/urls/springboot25
+
+### 7. Health Check
+GET {{baseUrl}}/actuator/health
